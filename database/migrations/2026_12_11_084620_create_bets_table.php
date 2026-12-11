@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('bets', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained();
+            $table->foreignId('match_id')->constrained('matches');
+            $table->foreignId('team_id')->constrained();
+            $table->integer('amount');
+            $table->string('status')->default('open');
+            $table->integer('payout')->nullable();
             $table->timestamps();
         });
     }
