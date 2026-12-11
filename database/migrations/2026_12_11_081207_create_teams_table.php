@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('competition_id')->constrained();
+            $table->foreignId('coach_id')->nullable()->constrained('users');
+            $table->string('name');
             $table->timestamps();
+
         });
     }
 
